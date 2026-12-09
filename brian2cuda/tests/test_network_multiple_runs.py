@@ -153,11 +153,6 @@ def test_reducing_delay_heterogeneous():
     assert_allclose(mon.v[1, :], [0, 0, 0, 2, 3, 4])
 
 
-@pytest.mark.xfail(
-    reason='See Brian2CUDA issue #136',
-    condition="config.device == 'cuda_standalone'",
-    raises=AssertionError
-)
 @pytest.mark.standalone_compatible
 @pytest.mark.multiple_runs
 def test_changed_dt_spikes_in_queue_heterogenenous_delay():

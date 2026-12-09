@@ -49,10 +49,7 @@ def test_increasing_delay_scalar():
 
     device.build(direct_call=False, **device.build_options)
 
-    # Note: The monitor runs first in each time step, hence only records variables from
-    #       the previous time step (the spike in the first time step arrives in the
-    #       second time step and is only recorded in the third time step
-    # mon.v[i, t]
+   
     assert_allclose(mon.v[:], [[0, 0, 1, 1, 2, 3]])
 
 
@@ -172,8 +169,7 @@ def test_changed_dt_spikes_in_queue_heterogenenous_delay():
     net.run(2*ms)
 
     device.build(direct_call=False, **device.build_options)
-    # Spikes should have delays of 0, 1, 2, ... ms and always
-    # trigger a spike one dt later
+   
     expected = [0.5, 1.5, 2.5, 3.5, 4.5, # dt=0.5ms
                 6, 7, 8, #dt = 1ms
                 8.1, 9.1 #dt=0.1ms
